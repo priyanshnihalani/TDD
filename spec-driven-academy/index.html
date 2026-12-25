@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecCraft — Spec-Driven Development Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">SpecCraft</span>
+        <span class="brand-divider">/</span>
+        <span class="brand-track">Spec-Driven Development</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search topics..."
+            aria-label="Search topics"
+          />
+        </div>
+
+        <div class="overall-pill" title="Overall Course Progress">
+          <span class="overall-dot"></span>
+          <span id="overallProgressText">0 / 0 done</span>
+        </div>
+
+        <button class="reset-btn" id="resetProgressBtn" title="Reset progress">
+          Reset
+        </button>
+
+        <div class="avatar" title="Priyansh">P</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Curriculum View -->
+  <main class="container" id="curriculumView">
+    <!-- Welcome Header -->
+    <section class="welcome-section">
+      <h1 class="welcome-title">Welcome, Priyansh</h1>
+      <p class="welcome-subtitle">
+        Master Spec-Driven Development — from ambiguity-free Markdown specs and OpenAPI contracts to AI-agent workflows and TDD integration.
+      </p>
+    </section>
+
+    <!-- Continue Learning Featured Card -->
+    <section class="continue-card" id="continueCard">
+      <div class="continue-content">
+        <div class="continue-meta">
+          <span class="badge badge-amber" id="continueBadge">UP NEXT</span>
+          <span class="continue-module" id="continueModuleLabel">Module 1 · Foundations</span>
+        </div>
+        <h2 class="continue-title" id="continueTitle">What is Spec-Driven Development?</h2>
+        <p class="continue-desc" id="continueDesc">
+          Learn why writing specs before code eliminates rework, aligns teams, and supercharges AI coding agents.
+        </p>
+        <div class="continue-footer">
+          <button class="btn-primary" id="continueBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            <span id="continueBtnText">Start Learning</span>
+          </button>
+          <div class="continue-progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="overallProgressBar" style="width: 0%"></div>
+            </div>
+            <span class="progress-pct" id="overallProgressPct">0%</span>
+          </div>
+        </div>
+      </div>
+      <div class="continue-glow" aria-hidden="true"></div>
+    </section>
+
+    <!-- Curriculum Section Header -->
+    <div class="section-header">
+      <div class="section-header-left">
+        <span class="section-label">CURRICULUM</span>
+        <span class="section-count" id="moduleCountLabel">6 Modules</span>
+      </div>
+      <div class="section-header-right">
+        <button class="text-btn" id="expandAllBtn">Expand all</button>
+        <button class="text-btn" id="collapseAllBtn">Collapse all</button>
+      </div>
+    </div>
+
+    <!-- Vertical Timeline Modules -->
+    <section class="timeline" id="timelineContainer"></section>
+  </main>
+
+  <!-- Lesson Reader View (Hidden by default, shown when a lesson is opened) -->
+  <section class="lesson-view hidden" id="lessonView">
+    <div class="lesson-topbar">
+      <button class="back-btn" id="backToCurriculumBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="M19 12H5M12 19l-7-7 7-7"></path>
+        </svg>
+        Back to Curriculum
+      </button>
+      <div class="lesson-breadcrumb" id="lessonBreadcrumb">Module 1 / Lesson 1</div>
+      <button class="btn-complete-toggle" id="toggleCompleteBtn">
+        <span id="toggleCompleteText">Mark Complete</span>
+      </button>
+    </div>
+
+    <div class="lesson-layout">
+      <!-- Sidebar lesson list for quick navigation -->
+      <aside class="lesson-sidebar" id="lessonSidebar"></aside>
+
+      <!-- Main Lesson Content -->
+      <article class="lesson-article">
+        <div class="lesson-header">
+          <div class="lesson-badges">
+            <span class="badge badge-muted" id="lessonTypeBadge">CONCEPT</span>
+            <span class="lesson-duration" id="lessonDuration">8 min read</span>
+          </div>
+          <h1 class="lesson-title" id="lessonTitle">Lesson Title</h1>
+          <p class="lesson-summary" id="lessonSummary"></p>
+        </div>
+
+        <div class="lesson-body" id="lessonBody"></div>
+
+        <!-- Interactive Knowledge Check -->
+        <div class="quiz-box hidden" id="quizBox">
+          <div class="quiz-header">
+            <span class="badge badge-amber">CHECKPOINT</span>
+            <h3 class="quiz-question" id="quizQuestion"></h3>
+          </div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback hidden" id="quizFeedback"></div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="lesson-nav-footer">
+          <button class="btn-secondary" id="prevLessonBtn">← Previous</button>
+          <button class="btn-primary" id="completeAndNextBtn">
+            Complete &amp; Continue →
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

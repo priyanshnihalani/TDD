@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package artist;
+
+service ArtistService {
+    rpc GetArtist (ArtistRequest) returns (Artist);
+    rpc GetArtistsByIds (ArtistIdsRequest) returns (ArtistList);
+}
+
+message ArtistRequest {
+  string id = 1;
+}
+message ArtistIdsRequest {
+  repeated string ids = 1;
+}
+message Artist {
+  string id = 1;
+  string name = 2;
+  string genre = 3;
+}
+
+message ArtistList {
+  repeated Artist artists = 1;
+}

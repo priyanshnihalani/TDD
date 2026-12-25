@@ -1,0 +1,41 @@
+name: blog-app
+services:
+  blog-my-db:
+    image: mysql:latest
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+    volumes:
+      - blog-db-vol:/var/lib/mysql
+    ports:
+      - "8080:3306"
+    
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - blog-app-net
+  blog-server:
+    build:
+      dockerfile: Dockerfile
+      context: "./"
+    container_name: blog-app-container_name
+    ports:
+      - "3000:3000"
+    env_file:
+      - "./.env"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    depends_on:
+      blog-my-db: 
+        condition: service_healthy
+    networks:
+      - blog-app-net
+
+volumes:
+  blog-db-vol:
+
+networks:
+  blog-app-net:

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Docker Compose Example</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 2rem auto; padding: 0 1rem; }
+    form { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+    input, textarea, button { padding: 0.5rem; font-size: 1rem; }
+    li { margin-bottom: 0.75rem; }
+  </style>
+</head>
+<body>
+  <h1>Blog Posts</h1>
+  <form action="/web/posts" method="POST">
+    <input name="title" placeholder="Post title" required />
+    <textarea name="content" placeholder="Post content" rows="3" required></textarea>
+    <button type="submit">Add Post</button>
+  </form>
+  <hr />
+  <ul>
+    <% posts.forEach(post => { %>
+      <li>
+        <strong><%= post.title %></strong><br />
+        <span><%= post.content %></span>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

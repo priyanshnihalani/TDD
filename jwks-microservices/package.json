@@ -1,0 +1,31 @@
+{
+  "name": "jwks-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node + TypeScript microservices (Auth, Catalogue, Order) with JWKS RS256 authentication and dummy in-memory DBs",
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev:auth": "npm run dev --workspace=services/auth-service",
+    "dev:catalogue": "npm run dev --workspace=services/catalogue-service",
+    "dev:order": "npm run dev --workspace=services/order-service",
+    "dev": "npx concurrently -n auth,catalogue,order -c cyan,green,yellow \"npm run dev:auth\" \"npm run dev:catalogue\" \"npm run dev:order\"",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "tsc -b packages/shared services/auth-service services/catalogue-service services/order-service",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "express": "^5.0.1",
+    "jose": "^5.9.6"
+  }
+}

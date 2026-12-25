@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String
+  createdAt DateTime  @default(now())
+  projects  Project[]
+}
+
+model Project {
+  id            String         @id @default(cuid())
+  name          String
+  description   String?
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  architectures Architecture[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Architecture {
+  id          String                @id @default(cuid())
+  name        String
+  description String?
+  projectId   String
+  project     Project               @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  nodesJson   Json
+  edgesJson   Json
+  versions    ArchitectureVersion[]
+  simulations Simulation[]
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+}
+
+model ArchitectureVersion {
+  id             String       @id @default(cuid())
+  architectureId String
+  architecture   Architecture @relation(fields: [architectureId], references: [id], onDelete: Cascade)
+  versionNumber  Int
+  nodesJson      Json
+  edgesJson      Json
+  createdAt      DateTime     @default(now())
+}
+
+model Simulation {
+  id             String            @id @default(cuid())
+  architectureId String
+  architecture   Architecture      @relation(fields: [architectureId], references: [id], onDelete: Cascade)
+  trafficJson    Json
+  failuresJson   Json
+  createdAt      DateTime          @default(now())
+  result         SimulationResult?
+}
+
+model SimulationResult {
+  id            String     @id @default(cuid())
+  simulationId  String     @unique
+  simulation    Simulation @relation(fields: [simulationId], references: [id], onDelete: Cascade)
+  summaryJson   Json
+  ticksJson     Json
+  costJson      Json
+  createdAt     DateTime   @default(now())
+}
+
+model PricingProfile {
+  id            String   @id @default(cuid())
+  providerKey   String   @unique
+  name          String
+  version       String
+  isIllustrative Boolean @default(true)
+  ratesJson     Json
+  updatedAt     DateTime @updatedAt
+}
+
+model Scenario {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  category    String
+  difficulty  String
+  summary     String
+  graphJson   Json
+  trafficJson Json
+  createdAt   DateTime @default(now())
+}

@@ -1,0 +1,7 @@
+# Dependencies (root and all subdirectories)
+node_modules/
+
+# Environment variables (root and all subdirectories)
+.env
+.env.*
+!.env.example

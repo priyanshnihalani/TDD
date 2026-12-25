@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Mission {
+  id                     String   @id
+  slug                   String   @unique
+  title                  String
+  category               String
+  difficulty             String
+  architectureType       String
+  suggestedHours         String
+  businessScenario       String
+  clientBackground       String
+  problemStatement       String
+  businessRequirements   Json
+  technicalRequirements  Json
+  constraints            Json
+  availableDatasets      Json
+  starterProject         Json
+  expectedDeliverables   Json
+  acceptanceCriteria     Json
+  evaluationCriteria     Json
+  defaultPersonaId       String
+  status                 String   @default("not_started")
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+  sessions               EngagementSession[]
+}
+
+model ClientPersona {
+  id                  String   @id
+  roleType            String
+  name                String
+  designation         String
+  company             String
+  industry            String
+  personality         String
+  communicationStyle  String
+  businessObjectives  Json
+  technicalLevel      String
+  budget              String
+  deadline            String
+  expectations        Json
+  hiddenConcerns      Json
+  defaultEmotion      String
+  sessions            EngagementSession[]
+}
+
+model EngagementSession {
+  id                   String   @id @default(cuid())
+  missionId            String
+  personaId            String
+  stage                String   @default("discovery")
+  currentEmotion       String   @default("neutral")
+  satisfactionScore    Int      @default(55)
+  discoveredReqIds     Json     @default("[]")
+  meetingNotes         Json     @default("{}")
+  agendaProgress       Json     @default("[]")
+  attemptNumber        Int      @default(1)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  mission              Mission       @relation(fields: [missionId], references: [id])
+  persona              ClientPersona @relation(fields: [personaId], references: [id])
+  messages             ConversationMessage[]
+}
+
+model ConversationMessage {
+  id              String   @id @default(cuid())
+  sessionId       String
+  sender          String   // "developer" | "client" | "system"
+  content         String
+  emotionAfter    String?
+  satisfaction    Int?
+  feedback        Json?
+  discoveredItems Json?
+  createdAt       DateTime @default(now())
+  session         EngagementSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}

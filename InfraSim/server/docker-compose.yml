@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: infrasim-postgres
+    environment:
+      POSTGRES_USER: infrasim
+      POSTGRES_PASSWORD: infrasim
+      POSTGRES_DB: infrasim
+    ports:
+      - "5432:5432"
+    volumes:
+      - infrasim_pgdata:/var/lib/postgresql/data
+
+volumes:
+  infrasim_pgdata:

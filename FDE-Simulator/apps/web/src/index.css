@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f3efe6;
+    color: #23211e;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .card-tactile {
+    @apply bg-[#FAF6EC] rounded-sm border-2 border-[#23211E] shadow-[3px_4px_0_0_rgba(35,33,30,0.18)] transition-all;
+  }
+  .btn-tactile-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-sm bg-[#2E5E4E] text-[#FAF8F2] font-bold text-xs border-2 border-[#23211E] shadow-[2px_3px_0_0_#23211E] hover:bg-[#244B3E] active:shadow-none active:translate-y-[2px] transition-all disabled:opacity-40;
+  }
+  .btn-tactile-dark {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-sm bg-[#23211E] text-[#FAF8F2] font-bold text-xs border-2 border-[#23211E] shadow-[2px_3px_0_0_#9C5B2E] hover:bg-[#3A3732] active:shadow-none active:translate-y-[2px] transition-all disabled:opacity-40;
+  }
+  .btn-tactile-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-sm bg-[#FAF6EC] text-[#23211E] font-bold text-xs border-2 border-[#23211E] shadow-[2px_2px_0_0_#23211E] hover:bg-white active:shadow-none active:translate-y-[1px] transition-all;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

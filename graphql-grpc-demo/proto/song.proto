@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package song;
+
+service SongService {
+    rpc ListSongs (Empty) returns (SongList);
+}
+
+message Empty {}
+
+message Song {
+    string id = 1;
+    string title = 2;
+    string duration = 3;
+    string artistId = 4;
+}
+
+message SongList {
+    repeated Song songs = 1;
+}

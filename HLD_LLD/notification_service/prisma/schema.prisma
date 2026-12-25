@@ -1,0 +1,44 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Notification {
+  id             Int       @id @default(autoincrement())
+  status         Status    @default(NOT_STARTED)
+  title          String
+  content        String?
+  idempotency    String    @unique
+  maxAttempt     Int       @default(3)
+  retryTimeout   DateTime?
+  nextRetryAt    DateTime?
+  channel        Channel   @default(EMAIL)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  currentAttempt Int       @default(0)
+
+  @@index([status, nextRetryAt])
+}
+
+enum Status {
+  NOT_STARTED
+  PROGRESSING
+  SUCCEEDED
+  FAILED
+  RETRYING
+}
+
+enum Channel {
+  EMAIL
+  SMS
+  PUSH
+}

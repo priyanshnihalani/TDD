@@ -1,0 +1,4 @@
+account_id,email,current_status,canceled_at,plan_name,monthly_fee
+acc_001,alice@corp.com,ACTIVE,,ENTERPRISE,500
+acc_002,bob@startup.io,CANCELED,2026-09-01T00:00:00Z,ENTERPRISE,500
+acc_003,carol@retail.com,CANCELED,2026-08-01T00:00:00Z,PRO,200

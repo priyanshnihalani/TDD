@@ -1,0 +1,90 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id      Int        @id @default(autoincrement())
+  name    String
+  booking Bookings[]
+}
+
+model Seat {
+  id       Int        @id @default(autoincrement())
+  name     String
+  price    Int
+  showSeat Showseat[]
+}
+
+model Show {
+  id       Int        @id @default(autoincrement())
+  name     String
+  showSeat Showseat[]
+}
+
+model Showseat {
+  id          Int           @id @default(autoincrement())
+  showId      Int
+  seatId      Int
+  status      SeatStatus    @default(AVAILABLE)
+  show        Show          @relation(fields: [showId], references: [id])
+  seat        Seat          @relation(fields: [seatId], references: [id])
+  bookingSeat BookingSeat[]
+
+  @@unique([showId, seatId])
+}
+
+model Bookings {
+  id          Int           @id @default(autoincrement())
+  userId      Int
+  user        User          @relation(fields: [userId], references: [id])
+  status      BookingStatus @default(NOTSTARTED)
+  bookingSeat BookingSeat[]
+}
+
+model BookingSeat {
+  id         Int      @id @default(autoincrement())
+  bookingId  Int
+  showseatId Int
+  showSeat   Showseat @relation(fields: [showseatId], references: [id])
+  booking    Bookings @relation(fields: [bookingId], references: [id])
+
+  @@unique([bookingId, showseatId])
+}
+
+model Payment { 
+  id        Int @id @default(autoincrement())
+  bookingId Int
+  amount    Int
+  status  Paymentstatus
+  idempotancy String @unique
+  createdAt DateTime @default(now())
+}
+
+enum BookingStatus {
+  NOTSTARTED
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+enum SeatStatus {
+  AVAILABLE
+  LOCKED
+  BOOKED
+}
+
+enum Paymentstatus {
+  INITIATED
+  SUCCESS
+  FAILED
+}
